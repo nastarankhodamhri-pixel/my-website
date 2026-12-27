@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قلم‌خانه | فروشگاه آنلاین لوازم تحریر</title>
+<meta name="description" content="فروشگاه آنلاین لوازم تحریر قلم‌خانه — دفتر، خودکار، رنگ و نقاشی، جامدادی و لوازم اداری با ارسال سریع">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fbf8f4;
+  --surface:#ffffff;
+  --ink:#1b1830;
+  --muted:#6e6985;
+  --line:#ece7f2;
+  --primary:#5b21b6;
+  --primary-2:#7c3aed;
+  --primary-soft:#f3eeff;
+  --accent:#ff7a59;
+  --mint:#0ea472;
+  --shadow-sm:0 4px 14px -6px rgba(76,29,149,.18);
+  --shadow:0 18px 44px -22px rgba(76,29,149,.45);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:15px;
+  line-height:1.8;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 92% -8%, #ede9fe 0%, transparent 60%),
+    radial-gradient(760px 420px at -5% 6%, #fff0eb 0%, transparent 55%),
+    var(--bg);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+section[id],footer[id]{scroll-margin-top:96px}
+.container{width:min(1200px,92%);margin-inline:auto}
+.section{padding:74px 0}
+
+/* ============ TOP BAR ============ */
+.topbar{
+  background:linear-gradient(90deg,var(--primary),var(--primary-2));
+  color:#fff;font-size:.78rem;text-align:center;padding:8px 16px;font-weight:500;
+}
+.topbar b{background:rgba(255,255,255,.2);padding:1px 9px;border-radius:7px;margin-inline:4px}
+
+/* ============ HEADER ============ */
+.header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(251,248,244,.82);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1.4rem;padding:13px 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.2rem;white-space:nowrap}
+.logo-mark{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;
+  background:linear-gradient(140deg,var(--primary-2),var(--accent));
+  box-shadow:0 10px 20px -10px rgba(124,58,237,.95);
+}
+.nav{display:flex;gap:1.35rem;font-size:.93rem;font-weight:500}
+.nav a{position:relative;padding:5px 0;color:#4b4660;transition:color .2s}
+.nav a::after{
+  content:'';position:absolute;bottom:0;right:0;width:0;height:2px;
+  background:var(--accent);border-radius:2px;transition:width .28s;
+}
+.nav a:hover{color:var(--primary)}
+.nav a:hover::after{width:100%}
+.search{position:relative;flex:1;max-width:320px;margin-inline-start:auto}
+.search input{
+  width:100%;padding:11px 44px 11px 16px;border-radius:14px;
+  border:1px solid var(--line);background:#fff;font-family:inherit;font-size:.88rem;
+  outline:none;transition:.22s;color:var(--ink);
+}
+.search input::placeholder{color:#a9a3c2}
+.search input:focus{border-color:var(--primary-2);box-shadow:0 0 0 4px rgba(124,58,237,.1)}
+.search span{position:absolute;right:15px;top:50%;transform:translateY(-50%);opacity:.45;font-size:.95rem;pointer-events:none}
+.header-actions{display:flex;gap:.55rem}
+.icon-btn{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:#fff;border:1px solid var(--line);font-size:1.05rem;position:relative;transition:.22s;
+}
+.icon-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:#ddd0ff}
+.menu-btn{display:none;font-size:1.2rem}
+.badge{
+  position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;padding:0 5px;
+  border-radius:10px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;
+  display:grid;place-items:center;
+}
+.badge.pop{animation:pop .4s ease}
+@keyframes pop{50%{transform:scale(1.45)}}
+
+/* ============ HERO ============ */
+.hero{padding:56px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);
+  padding:7px 16px;border-radius:99px;font-size:.8rem;font-weight:600;color:var(--primary);
+  box-shadow:var(--shadow-sm);
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.3vw,3.3rem);line-height:1.3;font-weight:800;
+  letter-spacing:-.5px;margin:1.1rem 0 1rem;
+}
+.hl{position:relative;z-index:0;color:var(--primary-2);white-space:nowrap}
+.hl::after{
+  content:'';position:absolute;right:0;left:0;bottom:.1em;height:.34em;z-index:-1;
+  background:linear-gradient(90deg,#ffd8cb,#ffeacb);border-radius:99px;
+}
+.hero p{color:var(--muted);font-size:1rem;max-width:48ch}
+.hero-cta{display:flex;gap:.85rem;margin-top:1.9rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:13px 26px;border-radius:14px;font-weight:700;font-size:.93rem;transition:.25s;
+}
+.btn-primary{
+  background:linear-gradient(140deg,var(--primary-2),var(--primary));color:#fff;
+  box-shadow:0 16px 30px -14px rgba(124,58,237,.95);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 38px -14px rgba(124,58,237,.95)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--primary-2);color:var(--primary);transform:translateY(-3px)}
+.btn-light{background:#fff;color:var(--primary);box-shadow:0 16px 30px -14px rgba(0,0,0,.4)}
+.btn-light:hover{transform:translateY(-3px)}
+
+.hero-stats{display:flex;gap:2rem;margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.35rem;font-weight:800;color:var(--primary)}
+.hero-stats small{color:var(--muted);font-size:.8rem}
+
+.hero-visual{position:relative;height:440px;display:grid;place-items:center}
+.glow{
+  position:absolute;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,#c4b5fd,#a78bfa 42%,transparent 72%);
+  filter:blur(34px);opacity:.85;animation:pulse 6s ease-in-out infinite;
+}
+@keyframes pulse{50%{transform:scale(1.09)}}
+.center-card{
+  position:relative;width:225px;height:250px;background:#fff;border:1px solid var(--line);
+  border-radius:32px;box-shadow:var(--shadow);display:grid;place-items:center;align-content:center;
+  gap:.4rem;padding:18px;text-align:center;animation:floaty 7s ease-in-out infinite;
+}
+.center-emoji{font-size:4.4rem;line-height:1}
+.center-label{font-size:.82rem;font-weight:700;color:var(--muted)}
+.float-card{
+  position:absolute;width:86px;height:86px;background:#fff;border:1px solid var(--line);
+  border-radius:24px;display:grid;place-items:center;font-size:2.3rem;
+  box-shadow:0 20px 36px -20px rgba(76,29,149,.6);animation:floaty 6s ease-in-out infinite;
+}
+.f1{top:18px;right:44px;animation-delay:-1s}
+.f2{top:66px;left:30px;animation-delay:-2.4s}
+.f3{bottom:48px;right:22px;animation-delay:-3.6s}
+.f4{bottom:22px;left:58px;animation-delay:-4.8s}
+@keyframes floaty{50%{transform:translateY(-16px)}}
+
+/* ============ FEATURES ============ */
+.features{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;
+  box-shadow:var(--shadow-sm);
+}
+.feature{display:flex;align-items:center;gap:.85rem}
+.feature-icon{
+  width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;
+  font-size:1.25rem;background:var(--primary-soft);
+}
+.feature b{display:block;font-size:.92rem;font-weight:700}
+.feature small{color:var(--muted);font-size:.78rem}
+
+/* ============ SECTION HEAD ============ */
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;
+  margin-bottom:2rem;flex-wrap:wrap;
+}
+.kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;color:var(--primary-2);
+  background:var(--primary-soft);padding:5px 14px;border-radius:99px;margin-bottom:.6rem;
+}
+.section-head h2{font-size:clamp(1.45rem,2.8vw,2.05rem);font-weight:800;letter-spacing:-.4px;line-height:1.4}
+.link-more{font-size:.88rem;font-weight:700;color:var(--primary-2);transition:.2s;white-space:nowrap}
+.link-more:hover{color:var(--accent);transform:translateX(-4px)}
+
+/* ============ CATEGORIES ============ */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1rem}
+.cat-card{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 14px;
+  text-align:center;transition:.3s;cursor:pointer;
+}
+.cat-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#ddd0ff}
+.cat-icon{
+  width:64px;height:64px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;
+  font-size:1.85rem;background:linear-gradient(140deg,var(--c1),var(--c2));
+}
+.cat-card b{display:block;font-size:.92rem;font-weight:700}
+.cat-card small{color:var(--muted);font-size:.76rem}
+
+/* ============ PRODUCTS ============ */
+.chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.chip{
+  padding:9px 20px;border-radius:99px;border:1px solid var(--line);background:#fff;
+  font-size:.85rem;font-weight:600;color:var(--muted);transition:.24s;
+}
+.chip:hover{border-color:#cbb6ff;color:var(--primary)}
+.chip.active{
+  background:linear-gradient(140deg,var(--primary-2),var(--primary));color:#fff;
+  border-color:transparent;box-shadow:0 12px 22px -12px rgba(91,33,182,.95);
+}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:1.3rem}
+.product{
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:12px;
+  transition:transform .3s, box-shadow .3s, border-color .3s;
+}
+.product:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#ddd0ff}
+.product-media{
+  position:relative;aspect-ratio:1/.86;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--g1),var(--g2));overflow:hidden;
+}
+.product-media::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 72% 18%, rgba(255,255,255,.75), transparent 56%);
+}
+.p-emoji{position:relative;z-index:1;font-size:3.4rem;line-height:1;transition:transform .35s}
+.product:hover .p-emoji{transform:scale(1.12) rotate(-5deg)}
+.p-tag{
+  position:absolute;z-index:2;top:10px;right:10px;padding:3px 10px;border-radius:99px;
+  font-size:.7rem;font-weight:700;color:#fff;background:var(--accent);
+  box-shadow:0 6px 14px -6px rgba(255,122,89,.9);
+}
+.p-tag.new{background:var(--mint);box-shadow:0 6px 14px -6px rgba(14,164,114,.9)}
+.p-tag.hot{background:#f59e0b;box-shadow:0 6px 14px -6px rgba(245,158,11,.9)}
+.p-wish{
+  position:absolute;z-index:2;top:8px;left:8px;width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:1rem;
+  color:#b9b3cc;transition:.2s;backdrop-filter:blur(4px);
+}
+.p-wish:hover{transform:scale(1.12);color:var(--accent)}
+.p-wish.active{color:#ef4444}
+.product-body{padding:13px 6px 4px}
+.p-cat{font-size:.72rem;font-weight:700;color:var(--primary-2);background:var(--primary-soft);padding:2px 9px;border-radius:99px}
+.p-name{font-size:.93rem;font-weight:700;margin:.55rem 0 .4rem;line-height:1.6}
+.p-rating{display:flex;align-items:center;gap:.35rem;font-size:.76rem;color:var(--muted)}
+.stars{color:#f59e0b;letter-spacing:1px}
+.p-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.85rem;flex-wrap:wrap}
+.p-price{display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}
+.p-price b{font-size:1rem;font-weight:800;color:var(--ink)}
+.p-price b small{font-size:.68rem;font-weight:500;color:var(--muted)}
+.p-price s{font-size:.76rem;color:#a9a3c2}
+.p-add{
+  width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;
+  font-size:1.25rem;font-weight:700;color:#fff;
+  background:linear-gradient(140deg,var(--primary-2),var(--primary));
+  box-shadow:0 10px 20px -10px rgba(124,58,237,.95);transition:.22s;
+}
+.p-add:hover{transform:scale(1.1) rotate(90deg)}
+
+/* ============ OFFER ============ */
+.offer-card{
+  position:relative;overflow:hidden;border-radius:34px;color:#fff;
+  background:linear-gradient(135deg,#4c1d95,#6d28d9 52%,#9333ea);
+  padding:clamp(28px,4vw,56px);
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;
+}
+.offer-card::before{
+  content:'';position:absolute;width:420px;height:420px;border-radius:50%;
+  background:rgba(255,255,255,.09);top:-170px;left:-110px;
+}
+.offer-card::after{
+  content:'';position:absolute;width:280px;height:280px;border-radius:50%;
+  background:rgba(255,122,89,.25);bottom:-140px;right:-60px;
+}
+.offer-content{position:relative;z-index:1}
+.kicker-light{background:rgba(255,255,255,.18);color:#fff}
+.offer-card h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;margin:.5rem 0 .6rem;line-height:1.45}
+.offer-card p{opacity:.88;font-size:.95rem;max-width:44ch}
+.countdown{display:flex;gap:.6rem;margin:1.5rem 0 1.7rem;flex-wrap:wrap}
+.cd-box{
+  min-width:72px;padding:9px 6px;text-align:center;border-radius:16px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(6px);
+}
+.cd-box b{display:block;font-size:1.45rem;font-weight:800;line-height:1.25}
+.cd-box span{font-size:.72rem;opacity:.82}
+.offer-visual{position:relative;height:270px;z-index:1}
+.off-emoji{
+  position:absolute;display:grid;place-items:center;border-radius:26px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(6px);animation:floaty 7s ease-in-out infinite;
+}
+.e1{width:118px;height:118px;font-size:3.5rem;top:16%;right:16%}
+.e2{width:74px;height:74px;font-size:2rem;top:4%;left:10%;animation-delay:-2s}
+.e3{width:88px;height:88px;font-size:2.4rem;bottom:8%;right:4%;animation-delay:-3.5s}
+.e4{width:100px;height:100px;font-size:2.6rem;bottom:14%;left:16%;animation-delay:-5s}
+
+/* ============ TESTIMONIALS ============ */
+.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:1.2rem}
+.t-card{
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;
+  transition:.3s;position:relative;
+}
+.t-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#ddd0ff}
+.t-card .quote{font-size:2.6rem;line-height:1;color:#e9e2fb;font-weight:800;position:absolute;top:14px;left:22px}
+.t-card p{color:#4b4660;font-size:.9rem;position:relative;z-index:1}
+.t-user{display:flex;align-items:center;gap:.75rem;margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.avatar{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:var(--primary-soft)}
+.t-user b{display:block;font-size:.88rem}
+.t-user small{color:var(--muted);font-size:.76rem}
+.t-stars{color:#f59e0b;font-size:.82rem;letter-spacing:2px;margin-bottom:.6rem}
+
+/* ============ NEWSLETTER ============ */
+.newsletter{
+  background:linear-gradient(140deg,#fff,#f5f0ff);border:1px solid var(--line);
+  border-radius:30px;padding:clamp(28px,4vw,52px);text-align:center;box-shadow:var(--shadow-sm);
+}
+.newsletter h2{font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:800;margin-bottom:.6rem}
+.newsletter p{color:var(--muted);font-size:.93rem}
+.nl-form{display:flex;gap:.65rem;max-width:470px;margin:1.6rem auto 0;flex-wrap:wrap}
+.nl-form input{
+  flex:1;min-width:190px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);
+  font-family:inherit;font-size:.9rem;outline:none;background:#fff;transition:.22s;color:var(--ink);
+}
+.nl-form input:focus{border-color:var(--primary-2);box-shadow:0 0 0 4px rgba(124,58,237,.1)}
+
+/* ============ FOOTER ============ */
+.footer{background:#16132a;color:#a9a3c2;padding:64px 0 0;margin-top:80px}
+.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:2rem}
+.footer .logo{color:#fff;margin-bottom:1rem}
+.footer-about{font-size:.85rem;line-height:1.9;max-width:36ch}
+.footer h4{color:#fff;font-size:.93rem;font-weight:700;margin-bottom:1rem}
+.footer a{display:block;font-size:.85rem;padding:5px 0;color:#a9a3c2;transition:.22s}
+.footer a:hover{color:#fff;transform:translateX(-5px)}
+.socials{display:flex;gap:.55rem;margin-top:1.3rem}
+.socials a{
+  width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  font-size:1rem;transition:.25s;padding:0;
+}
+.socials a:hover{background:var(--primary-2);transform:translateY(-4px)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  margin-top:2.6rem;padding:20px 0;border-top:1px solid rgba(255,255,255,.08);
+  font-size:.8rem;color:#7d7799;
+}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,130px);
+  background:#16132a;color:#fff;padding:13px 26px;border-radius:15px;
+  font-size:.86rem;font-weight:600;z-index:300;pointer-events:none;
+  box-shadow:0 24px 46px -16px rgba(0,0,0,.65);opacity:0;
+  transition:.38s cubic-bezier(.2,.9,.3,1.3);max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.2,.8,.3,1),transform .6s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{height:400px;order:-1}
+  .offer-card{grid-template-columns:1fr}
+  .offer-visual{height:220px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.8rem}
+}
+@media (max-width:820px){
+  .nav,.search{display:none}
+  .menu-btn{display:grid}
+  .header.open .nav{
+    display:flex;flex-direction:column;gap:0;
+    position:absolute;top:100%;right:0;left:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:8px 4%;box-shadow:var(--shadow);
+  }
+  .header.open .nav a{width:100%;padding:13px 0;border-bottom:1px solid var(--line)}
+  .header.open .nav a:last-child{border-bottom:none}
+  .header.open .nav a::after{display:none}
+}
+@media (max-width:600px){
+  body{font-size:14.5px}
+  .section{padding:56px 0}
+  .hero{padding:36px 0 52px}
+  .hero-visual{height:340px}
+  .center-card{width:180px;height:200px}
+  .center-emoji{font-size:3.4rem}
+  .float-card{width:68px;height:68px;font-size:1.8rem;border-radius:20px}
+  .f1{right:8px}.f2{left:6px}.f3{right:0}.f4{left:12px}
+  .hero-stats{gap:1.4rem}
+  .p-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem}
+  .product{padding:9px;border-radius:20px}
+  .p-emoji{font-size:2.6rem}
+  .p-name{font-size:.85rem}
+  .p-add{width:34px;height:34px;font-size:1.1rem}
+  .footer-grid{grid-template-columns:1fr}
+  .countdown{gap:.45rem}
+  .cd-box{min-width:62px}
+  .footer-bottom{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  🚚 ارسال رایگان برای خریدهای بالای ۵۰۰٬۰۰۰ تومان — کد تخفیف: <b>مدرسه</b>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#home" class="logo">
+      <span class="logo-mark">🖋️</span>
+      <span>قلم‌خانه</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#home">خانه</a>
+      <a href="#categories">دسته‌بندی‌ها</a>
+      <a href="#products">محصولات</a>
+      <a href="#offer">تخفیف‌ها</a>
+      <a href="#contact">تماس با ما</a>
+    </nav>
+
+    <div class="search">
+      <input type="text" placeholder="جستجوی محصول..." aria-label="جستجوی محصول">
+      <span>🔍</span>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" title="سبد خرید" aria-label="سبد خرید">
+        🛒<span class="badge" id="cartCount">۰</span>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" title="منو" aria-label="منو">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">✨ بیش از ۱۲٬۰۰۰ مشتری راضی</span>
+      <h1>لوازم تحریری که <span class="hl">الهام‌بخش</span> نوشتن است</h1>
+      <p>از دفتر و خودکار تا رنگ و نقاشی؛ هرچه برای شروع یک ایده‌ی تازه لازم داری، با کیفیت اصل و ارسال سریع در قلم‌خانه پیدا می‌شود.</p>
+
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-primary">مشاهده محصولات ←</a>
+        <a href="#offer" class="btn btn-ghost">تخفیف‌های ویژه</a>
+      </div>
+
+      <div class="hero-stats">
+        <div><b>۲۵۰۰+</b><small>کالای متنوع</small></div>
+        <div><b>۴٫۹</b><small>امتیاز کاربران</small></div>
+        <div><b>۲۴ ساعت</b><small>ارسال سریع</small></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="glow"></div>
+      <div class="float-card f1">✏️</div>
+      <div class="float-card f2">🎨</div>
+      <div class="float-card f3">🎒</div>
+      <div class="float-card f4">📎</div>
+      <div class="center-card">
+        <span class="center-emoji">📚</span>
+        <span class="center-label">ست کامل لوازم تحریر</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="features">
+      <div class="feature"><span class="feature-icon">🚚</span><div><b>ارسال سریع</b><small>تهران، همان روز</small></div></div>
+      <div class="feature"><span class="feature-icon">✅</span><div><b>ضمانت اصالت</b><small>کالای اورجینال</small></div></div>
+      <div class="feature"><span class="feature-icon">💳</span><div><b>پرداخت امن</b><small>درگاه بانکی معتبر</small></div></div>
+      <div class="feature"><span class="feature-icon">🎁</span><div><b>بسته‌بندی هدیه</b><small>رایگان برای سفارش‌ها</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section" id="categories" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="kicker">دسته‌بندی‌ها</span>
+        <h2>هر چی می‌خوای، اینجاست</h2>
+      </div>
+      <a href="#products" class="link-more">مشاهده همه ←</a>
+    </div>
+
+    <div class="cat-grid">
+      <div class="cat-card" style="--c1:#ddd6fe;--c2:#f5f3ff">
+        <div class="cat-icon">📚</div><b>دفتر و کتاب</b><small>۳۲۰ کالا</small>
+      </div>
+      <div class="cat-card" style="--c1:#ffe4d6;--c2:#fff7f2">
+        <div class="cat-icon">✏️</div><b>نوشت‌افزار</b><small>۵۸۰ کالا</small>
+      </div>
+      <div class="cat-card" style="--c1:#d7f5e9;--c2:#f1fdf8">
+        <div class="cat-icon">🎨</div><b>رنگ و نقاشی</b><small>۲۴۰ کالا</small>
+      </div>
+      <div class="cat-card" style="--c1:#dbeafe;--c2:#f2f8ff">
+        <div class="cat-icon">🗂️</div><b>فایل و نظم‌دهی</b><small>۱۹۰ کالا</small>
+      </div>
+      <div class="cat-card" style="--c1:#fde8f3;--c2:#fff4fa">
+        <div class="cat-icon">🎒</div><b>کیف و جامدادی</b><small>۱۵۰ کالا</small>
+      </div>
+      <div class="cat-card" style="--c1:#fef3c7;--c2:#fffcf0">
+        <div class="cat-icon">📎</div><b>لوازم اداری</b><small>۴۱۰ کالا</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section" id="products" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="kicker">پرفروش‌ترین‌ها</span>
+        <h2>محصولات محبوب این هفته</h2>
+      </div>
+      <a href="#" class="link-more">مشاهده همه ←</a>
+    </div>
+
+    <div class="chips">
+      <button class="chip active" data-filter="all">همه</button>
+      <button class="chip" data-filter="notebook">دفاتر</button>
+      <button class="chip" data-filter="pen">نوشت‌افزار</button>
+      <button class="chip" data-filter="art">رنگ و نقاشی</button>
+      <button class="chip" data-filter="tools">ابزار</button>
+      <button class="chip" data-filter="bag">کیف و جامدادی</button>
+    </div>
+
+    <div class="p-grid">
+
+      <!-- 1 -->
+      <article class="product" data-cat="notebook">
+        <div class="product-media" style="--g1:#ddd6fe;--g2:#f5f3ff">
+          <span class="p-emoji">📓</span>
+          <span class="p-tag">٪۲۰-</span>
+          <button class="p-wish" aria-label="علاقه‌مندی">♡</button>
+        </div>
+        <div class="product-body">
+          <span class="p-cat">دفتر و کتاب</span>
+          <h3 class="p-name">دفتر یادداشت جلد سخت</h3>
+          <div class="p-rating"><span class="stars">★★★★★</span><span>(۲۴۸)</span></div>
+          <div class="p-foot">
+            <div class="p-price"><b>۱۸۵٬۰۰۰ <small>تومان</small></b><s>۲۳۰٬۰۰۰</s></div>
+            <button class="p-add" data-name="دفتر یادداشت جلد سخت">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="product" data-cat="art">
+        <div class="product-media" style="--g1:#fde68a;--g2:#fffbeb">
+          <span class="p-emoji">🖍️</span>
+          <span class="p-tag new">جدید</span>
+          <button class="p-wish" aria-label="علاقه‌مندی">♡</button>
+        </div>
+        <div class="product-body">
+          <span class="p-cat">رنگ و نقاشی</span>
+          <h3 class="p-name">پک مداد رنگی ۲۴ رنگ</h3>
+          <div class="p-rating"><span class="stars">★★★★★</span><span>(۱۶۲)</span></div>
+          <div class="p-foot">
+            <div class="p-price"><b>۴۲۰٬۰۰۰ <small>تومان</small></b></div>
+            <button class="p-add" data-name="پک مداد رنگی ۲۴ رنگ">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="product" data-cat="pen">
+        <div class="product-media" style="--g1:#c7d2fe;--g2:#eef2ff">
+          <span class="p-emoji">🖊️</span>
+          <span class="p-tag">٪۲۱-</span>
+          <button class="p-wish" aria-label="علاقه‌مندی">♡</button>
+        </div>
+        <div class="product-body">
+          <span class="p-cat">نوشت‌افزار</span>
+          <h3 class="p-name">خودکار ژله‌ای شش‌رنگ</h3>
+          <div class="p-rating"><span class="stars">★★★★☆</span><span>(۹۴)</span></div>
+          <div class="p-foot">
+            <div class="p-price"><b>۹۵٬۰۰۰ <small>تومان</small></b><s>۱۲۰٬۰۰۰</s></div>
+            <button class="p-add" data-name="خودکار ژله‌ای شش‌رنگ">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="product" data-cat="bag">
+        <div class="product-media" style="--g1:#fbcfe8;--g2:#fdf2f8">
+          <span class="p-emoji">👝</span>
+          <span class="p-tag new">جدید</span>
+          <button class="p-wish" aria-label="علاقه‌مندی">♡</button>
+        </div>
+        <div class="product-body">
+          <span class="p-cat">کیف و جامدادی</span>
+          <h3 class="p-name">جامدادی پارچه‌ای طرح‌دار</h3>
+          <div class="p-rating"><span class="stars">★★★★☆</span><span>(۷۱)</span></div>
+          <div class="p-foot">
+            <div class="p-price"><b>۱۴۸٬۰۰۰ <small>تومان</small></b></div>
+            <button class="p-add" data-name="جامدادی پارچه‌ای طرح‌دار">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="product" data-cat="tools">
+        <div class="product-media" style="--g1:#a7f3d0;--g2:#ecfdf5">
+          <span class="p-emoji">📐</span>
+          <button class="p-wish" aria-label="علاقه‌مندی">♡</button>
+        </div>
+        <div class="product-body">
+          <span class="p-cat">ابزار</span>
+          <h3 class="p-name">خط‌کش و گونیا مهندسی</h3>
+          <div class="p-rating"><span class="stars">★★★★★</span><span>(۱۳۸)</span></div>
+          <div class="p-foot">
+            <div class="p-price"><b>۲۱۰٬۰۰۰ <small>تومان</small></b></div>
+            <button class="p-add" data-name="خط‌کش و گونیا مهندسی">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="product" data-cat="pen">
+        <div class="product-media" style="--g1:#fecaca;--g2:#fef2f2">
+          <span class="p-emoji">🖌️</span>
+          <span class="p-tag">٪۱۵-</span>
+          <button class="p-wish" aria-label="علاقه‌مندی">♡</button>
+        </div>
+        <div class="product-body">
+          <span class="p-cat">نوشت‌افزار</span>
+          <h3 class="p-name">ماژیک هایلایت پاستلی</h3>
+          <div class="p-rating"><span class="stars">★★★★★</span><span>(۲۰۵)</span></div>
+          <div class="p-foot">
+            <div class="p-price"><b>۱۶۵٬۰۰۰ <small>تومان</small></b><s>۱۹۵٬۰۰۰</s></div>
+            <button class="p-add" data-name="ماژیک هایلایت پاستلی">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="product" data-cat="notebook">
+        <div class="product-media" style="--g1:#fde68a;--g2:#fffdf5">
+          <span class="p-emoji">🗒️</span>
+          <span class="p-tag hot">پرفروش</span>
+          <button class="p-wish" aria-label="علاقه‌مندی">♡</button>
+        </div>
+        <div class="product-body">
+          <span class="p-cat">دفتر و کتاب</span>
+          <h3 class="p-name">کاغذ یادداشت چسبان</h3>
+          <div class="p-rating"><span class="stars">★★★★☆</span><span>(۸۷)</span></div>
+          <div class="p-foot">
+            <div class="p-price"><b>۷۸٬۰۰۰ <small>تومان</small></b></div>
+            <button class="p-add" data-name="کاغذ یادداشت چسبان">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="product" data-cat="art">
+        <div class="product-media" style="--g1:#bfdbfe;--g2:#eff6ff">
+          <span class="p-emoji">🎨</span>
+          <span class="p-tag">٪۲۰-</span>
+          <button class="p-wish" aria-label="علاقه‌مندی">♡</button>
+        </div>
+        <div class="product-body">
+          <span class="p-cat">رنگ و نقاشی</span>
+          <h3 class="p-name">آبرنگ ۱۲ رنگ حرفه‌ای</h3>
+          <div class="p-rating"><span class="stars">★★★★★</span><span>(۱۱۹)</span></div>
+          <div class="p-foot">
+            <div class="p-price"><b>۳۲۰٬۰۰۰ <small>تومان</small></b><s>۴۰۰٬۰۰۰</s></div>
+            <button class="p-add" data-name="آبرنگ ۱۲ رنگ حرفه‌ای">+</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFFER ===== -->
+<section class="section" id="offer" style="padding-top:0">
+  <div class="container">
+    <div class="offer-card">
+      <div class="offer-content">
+        <span class="kicker kicker-light">پیشنهاد ویژه</span>
+        <h2>جشنواره بازگشایی مدارس 🎒</h2>
+        <p>تا ۴۰٪ تخفیف روی ست‌های کامل لوازم تحریر — فقط تا پایان هفته فرصت دارید!</p>
+
+        <div class="countdown">
+          <div class="cd-box"><b id="cd-d">۰</b><span>روز</span></div>
+          <div class="cd-box"><b id="cd-h">۰۰</b><span>ساعت</span></div>
+          <div class="cd-box"><b id="cd-m">۰۰</b><span>دقیقه</span></div>
+          <div class="cd-box"><b id="cd-s">۰۰</b><span>ثانیه</span></div>
+        </div>
+
+        <a href="#products" class="btn btn-light">همین حالا خرید کن ←</a>
+      </div>
+
+      <div class="offer-visual">
+        <div class="off-emoji e1">🎒</div>
+        <div class="off-emoji e2">✏️</div>
+        <div class="off-emoji e3">📚</div>
+        <div class="off-emoji e4">🎨</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="kicker">نظر مشتریان</span>
+        <h2>آن‌ها درباره ما چه می‌گویند؟</h2>
+      </div>
+    </div>
+
+    <div class="t-grid">
+      <div class="t-card">
+        <span class="quote">”</span>
+        <div class="t-stars">★★★★★</div>
+        <p>بسته‌بندی خیلی شیک بود و سفارشم رو کمتر از ۲۴ ساعت تحویل گرفتم. کیفیت دفترها واقعاً عالیه!</p>
+        <div class="t-user">
+          <span class="avatar">👩</span>
+          <div><b>سارا محمدی</b><small>دانشجوی معماری</small></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <span class="quote">”</span>
+        <div class="t-stars">★★★★★</div>
+        <p>برای مدرسه پسرم یک ست کامل سفارش دادم. تنوع محصولات و قیمت‌ها خیلی منصفانه بود. حتماً باز هم خرید می‌کنم.</p>
+        <div class="t-user">
+          <span class="avatar">👨</span>
+          <div><b>رضا کریمی</b><small>پدر دو فرزند</small></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <span class="quote">”</span>
+        <div class="t-stars">★★★★☆</div>
+        <p>مدادهای رنگی که خریدم رنگ‌بندی فوق‌العاده‌ای داشت. پشتیبانی هم خیلی سریع جواب داد.</p>
+        <div class="t-user">
+          <span class="avatar">🧑‍🎨</span>
+          <div><b>نگار احمدی</b><small>تصویرساز</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="newsletter">
+      <span class="kicker">عضویت در خبرنامه</span>
+      <h2>۱۰٪ تخفیف اولین خریدت را بگیر 🎁</h2>
+      <p>ایمیلت را وارد کن تا کد تخفیف و تازه‌ترین پیشنهادها را برایت بفرستیم.</p>
+      <form class="nl-form" id="nlForm">
+        <input type="email" placeholder="ایمیل شما..." required aria-label="ایمیل">
+        <button type="submit" class="btn btn-primary">عضویت</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo">
+          <span class="logo-mark">🖋️</span>
+          <span>قلم‌خانه</span>
+        </a>
+        <p class="footer-about">
+          فروشگاه آنلاین لوازم تحریر با بیش از ۲۵۰۰ کالای متنوع؛ همراه همیشگی دانش‌آموزان، دانشجویان و هنرمندان.
+        </p>
+        <div class="socials">
+          <a href="#" aria-label="اینستاگرام">📷</a>
+          <a href="#" aria-label="تلگرام">✈️</a>
+          <a href="#" aria-label="آپارات">▶️</a>
+          <a href="#" aria-label="واتساپ">💬</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>دسترسی سریع</h4>
+        <a href="#home">خانه</a>
+        <a href="#products">محصولات</a>
+        <a href="#offer">تخفیف‌ها</a>
+        <a href="#categories">دسته‌بندی‌ها</a>
+      </div>
+
+      <div>
+        <h4>خدمات مشتریان</h4>
+        <a href="#">پیگیری سفارش</a>
+        <a href="#">شرایط ارسال</a>
+        <a href="#">رویه بازگشت کالا</a>
+        <a href="#">سوالات متداول</a>
+      </div>
+
+      <div>
+        <h4>تماس با ما</h4>
+        <a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a>
+        <a href="mailto:info@ghalamkhane.ir">info@ghalamkhane.ir</a>
+        <a href="#">تهران، خیابان انقلاب، پلاک ۱۲۰</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© ۱۴۰۴ قلم‌خانه — تمامی حقوق محفوظ است.</span>
+      <span>ساخته شده با ❤️ برای عاشقان نوشتن</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const $  = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const faDigits = '۰۱۲۳۴۵۶۷۸۹';
+  const toFa = (n) => String(n).replace(/\d/g, (d) => faDigits[d]);
+
+  /* ---------- منوی موبایل ---------- */
+  const header = $('#header');
+  $('#menuBtn').addEventListener('click', () => header.classList.toggle('open'));
+  $$('#nav a').forEach((a) =>
+    a.addEventListener('click', () => header.classList.remove('open'))
+  );
+
+  /* ---------- اعلان (Toast) ---------- */
+  const toast = $('#toast');
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  /* ---------- سبد خرید ---------- */
+  let cart = 0;
+  const cartCount = $('#cartCount');
+  $$('.p-add').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      cart++;
+      cartCount.textContent = toFa(cart);
+      cartCount.classList.remove('pop');
+      void cartCount.offsetWidth; // ری‌استارت انیمیشن
+      cartCount.classList.add('pop');
+      showToast(`«${btn.dataset.name}» به سبد خرید اضافه شد 🛒`);
+    });
+  });
+
+  /* ---------- علاقه‌مندی ---------- */
+  $$('.p-wish').forEach((w) => {
+    w.addEventListener('click', () => {
+      w.classList.toggle('active');
+      w.textContent = w.classList.contains('active') ? '♥' : '♡';
+    });
+  });
+
+  /* ---------- فیلتر محصولات ---------- */
+  $$('.chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      $$('.chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      $$('.product').forEach((p) => {
+        const show = filter === 'all' || p.dataset.cat === filter;
+        p.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* ---------- تایمر شمارش معکوس ---------- */
+  const target = Date.now() + (3 * 24 * 3600 + 7 * 3600 + 42 * 60) * 1000;
+  const cd = {
+    d: $('#cd-d'), h: $('#cd-h'), m: $('#cd-m'), s: $('#cd-s')
+  };
+  function tick() {
+    const t = Math.max(0, target - Date.now());
+    cd.d.textContent = toFa(Math.floor(t / 86400000));
+    cd.h.textContent = toFa(String(Math.floor((t % 86400000) / 3600000)).padStart(2, '0'));
+    cd.m.textContent = toFa(String(Math.floor((t % 3600000) / 60000)).padStart(2, '0'));
+    cd.s.textContent = toFa(String(Math.floor((t % 60000) / 1000)).padStart(2, '0'));
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- خبرنامه ---------- */
+  $('#nlForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    showToast('ایمیل شما ثبت شد! کد تخفیف در راه است ✉️');
+    e.target.reset();
+  });
+
+  /* ---------- انیمیشن نمایش هنگام اسکرول ---------- */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    $$('.section-head, .cat-card, .product, .feature, .t-card, .offer-card, .newsletter')
+      .forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = (i % 4) * 70 + 'ms';
+        io.observe(el);
+      });
+  }
+})();
+</script>
+</body>
+</html>    =  
